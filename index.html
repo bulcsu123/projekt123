@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Windows Server 2022, IIS, DNS és FTP szerver konfigurációjának projekt-dokumentációja.">
+  <title>Windows Server · IIS és FTP dokumentáció</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <header class="topbar">
+    <a class="brand" href="#top"><span class="brand-mark">⌘</span><span>IT PROJEKT <i>/</i> DOKUMENTÁCIÓ</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menü megnyitása" aria-expanded="false">☰</button>
+    <nav id="mainNav" aria-label="Fő navigáció">
+      <a href="#attekintes">Áttekintés</a><a href="#iis">IIS</a><a href="#web-dns">Web & DNS</a><a href="#ftp">FTP</a><a href="#teszt">Tesztelés</a>
+    </nav>
+    <a class="top-cta" href="#osszefoglalas">A projektről <span>↗</span></a>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap" id="attekintes">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> WINDOWS SERVER · GYAKORLATI PROJEKT</div>
+        <h1>Web- és FTP-szerver <em>konfiguráció</em></h1>
+        <p class="lead">Windows Server 2022 és IIS 10.0 alapú webszerver-környezet kialakítása, DNS-beállításokkal és FTP-fájlátvitellel.</p>
+        <div class="author-line"><span class="avatar">IT</span><span>Készítette: <strong>[Saját név]</strong><small>Gyakorlati projekt · 2026</small></span></div>
+        <div class="hero-actions"><a class="button primary" href="#iis">Dokumentáció megnyitása <span>↓</span></a><a class="text-link" href="#osszefoglalas">Projekt áttekintése ↗</a></div>
+      </div>
+      <div class="hero-visual"><img src="assets/server-room.jpg" alt="Kék fényekkel megvilágított szerverterem"><div class="visual-tag"><span class="live-dot"></span> SERVER ENVIRONMENT <b>ONLINE</b></div><div class="hero-stats"><div><small>PLATFORM</small><strong>Windows Server</strong></div><div><small>WEB SERVER</small><strong>IIS 10.0</strong></div></div></div>
+    </section>
+
+    <section class="spec-strip wrap" aria-label="Projekt technológiái">
+      <div><span class="spec-icon">▣</span><span><small>OPERÁCIÓS RENDSZER</small><strong>Windows Server 2022</strong></span></div>
+      <div><span class="spec-icon">⌘</span><span><small>WEBSZERVER</small><strong>IIS 10.0</strong></span></div>
+      <div><span class="spec-icon">◎</span><span><small>HÁLÓZATI SZOLGÁLTATÁSOK</small><strong>HTTP · DNS · FTP</strong></span></div>
+      <div><span class="spec-icon">⌁</span><span><small>PROTOKOLL</small><strong>TCP/IP</strong></span></div>
+    </section>
+
+    <section class="section wrap" id="iis">
+      <div class="section-heading"><div><div class="eyebrow">01 / SZERVER SZEREPKÖR</div><h2>IIS szerepkör <em>telepítése</em></h2></div><p>A webszerver-szolgáltatás előkészítése és telepítése a Windows Server környezetben.</p></div>
+      <div class="step-grid">
+        <article class="step-card"><div class="step-number">01.1</div><div class="step-content"><h3>Server Manager megnyitása</h3><p>A Server Manager felületén az <b>Add roles and features</b> varázslóval indítható új kiszolgálói szerepkör telepítése. Ellenőrizd, hogy a megfelelő szerver van-e kiválasztva.</p><div class="code-label">MENÜÚTVONAL</div><div class="code">Server Manager → Manage → Add Roles and Features</div></div></article>
+        <article class="step-card"><div class="step-number">01.2</div><div class="step-content"><h3>Web Server (IIS) kiválasztása</h3><p>A szerepkörök listájában jelöld ki a <b>Web Server (IIS)</b> elemet. A szükséges kezelőeszközöket és függőségeket a varázsló felajánlja.</p><div class="note"><b>Figyelj:</b> a telepítés előtt nézd át a hozzáadandó szerepkör-szolgáltatásokat.</div></div></article>
+      </div>
+      <div class="image-feature"><img src="assets/monitoring.jpg" alt="IT munkaállomás szerverhálózati monitorozással"><div><span class="image-kicker">ILLUSZTRÁCIÓ · 01</span><h3>Központi szerverfelügyelet</h3><p>A szerver szerepköreinek és szolgáltatásainak kezelése egyetlen adminisztrációs felületről.</p></div></div>
+    </section>
+
+    <section class="section alt-section" id="web-dns"><div class="wrap">
+      <div class="section-heading"><div><div class="eyebrow">02 / WEBES ELÉRÉS</div><h2>Weboldal és DNS <em>konfiguráció</em></h2></div><p>Az alapértelmezett webhely ellenőrzése, saját tesztoldal létrehozása és névfeloldás beállítása.</p></div>
+      <div class="two-col">
+        <article class="info-panel"><div class="panel-icon">◎</div><div class="step-number">02.1</div><h3>Alapértelmezett webhely</h3><p>Az IIS Managerben a <b>Default Web Site</b> alapértelmezett HTTP-kötése általában a 80-as portot használja. Ellenőrizd a webhely állapotát és fizikai könyvtárát.</p><div class="pill-row"><span>HTTP</span><span>TCP / 80</span><span>Default Web Site</span></div></article>
+        <article class="info-panel"><div class="panel-icon">⌘</div><div class="step-number">02.2</div><h3>Egyedi tesztoldal</h3><p>A webhely gyökérkönyvtárába helyezz el egy <code>index.html</code> fájlt. A módosítás után böngészőből ellenőrizd, hogy az IIS a saját oldalt jeleníti-e meg.</p><div class="code">C:\inetpub\wwwroot\index.html</div></article>
+      </div>
+      <article class="dns-panel"><div class="dns-copy"><div class="step-number">02.3</div><h3>DNS A-rekord beállítása</h3><p>A DNS-kezelőben A-rekord rendelhető a választott névhez. A rekord a domain nevet a webszerver IPv4-címére irányítja.</p><div class="record"><span><small>TÍPUS</small><b>A</b></span><span><small>NÉV</small><b>www.pelda.local</b></span><span><small>CÉL</small><b>Szerver IPv4-címe</b></span></div></div><div class="dns-art"><img src="assets/network.jpg" alt="Szerver, internet, adatbázis és kliens összekapcsolását bemutató hálózati illusztráció"></div></article>
+    </div></section>
+
+    <section class="section wrap" id="ftp">
+      <div class="section-heading"><div><div class="eyebrow">03 / FÁJLÁTVITEL</div><h2>FTP-szerver <em>konfigurációja</em></h2></div><p>FTP-szolgáltatás hozzáadása, kapcsolati beállítások és felhasználói jogosultságok meghatározása.</p></div>
+      <div class="timeline">
+        <article><div class="timeline-dot">03.1</div><div><h3>FTP-szolgáltatás telepítése</h3><p>Az IIS szerepkör-szolgáltatásai között engedélyezd az <b>FTP Server</b> összetevőit. Ezután az IIS Managerben létrehozható egy FTP Site, amelyhez meg kell adni a tartalom könyvtárát és a kapcsolódási beállításokat.</p></div></article>
+        <article><div class="timeline-dot">03.2</div><div><h3>Kötések és hitelesítés</h3><p>A kapcsolati beállításoknál add meg az IP-címet, a portot és szükség esetén az SSL használatát. Az <b>Authentication</b> résznél kiválasztható az Anonymous vagy a Basic hitelesítés; a hozzáférést az Authorization Rules szabályozza.</p><div class="pill-row"><span>FTP · TCP 21</span><span>Basic Authentication</span><span>Authorization Rules</span></div></div></article>
+      </div>
+      <div class="security-callout"><span class="shield">⬡</span><div><b>Biztonsági javaslat</b><p>Éles környezetben használj titkosított kapcsolatot (FTPS), erős jelszavakat és a szükséges minimumra korlátozott jogosultságokat. Jelszót soha ne tegyél közzé a dokumentációban.</p></div></div>
+    </section>
+
+    <section class="section alt-section" id="teszt"><div class="wrap">
+      <div class="section-heading"><div><div class="eyebrow">04 / KAPCSOLAT ELLENŐRZÉSE</div><h2>FTP kapcsolat <em>tesztelése</em></h2></div><p>A kliensoldali csatlakozás, hitelesítés és adatátvitel ellenőrzése.</p></div>
+      <div class="test-layout"><div class="test-list"><article><span>04.1</span><div><h3>FTP-kötés beállítása</h3><p>Az FTP Site varázslóban add meg a kiszolgáló IP-címét, a 21-es portot, valamint az SSL használatát. Hálózaton kívülről elérhető környezetben titkosított FTPS-kapcsolat javasolt.</p></div></article><article><span>04.2</span><div><h3>Hitelesítés és jogosultságok</h3><p>A Basic hitelesítés felhasználói fiókot igényel. Csak a szükséges felhasználóknak adj olvasási vagy írási jogot; kerüld a túl széles hozzáférési szabályokat.</p></div></article></div><div class="test-visual"><img src="assets/network.jpg" alt="Hálózati adatkapcsolat szemléltetése"><div class="connection"><span class="live-dot"></span> CLIENT <i>⟷</i> SERVER <b>CONNECTED</b></div></div></div>
+    </div></section>
+
+    <section class="section wrap" id="osszefoglalas">
+      <div class="section-heading"><div><div class="eyebrow">05 / VÉGEREDMÉNY</div><h2>Ellenőrzés és <em>összegzés</em></h2></div><p>A konfiguráció fontosabb ellenőrzési pontjai a saját tesztkörnyezetben.</p></div>
+      <div class="checklist"><label><input type="checkbox"><span><b>IIS szerepkör</b><small>A szükséges szolgáltatások telepítve vannak.</small></span></label><label><input type="checkbox"><span><b>Weboldal elérése</b><small>A tesztoldal böngészőből megnyitható.</small></span></label><label><input type="checkbox"><span><b>DNS-névfeloldás</b><small>A DNS-rekord a megfelelő szervercímre mutat.</small></span></label><label><input type="checkbox"><span><b>FTP-kapcsolat</b><small>A kapcsolat a beállított hitelesítéssel létrejön.</small></span></label><label><input type="checkbox"><span><b>Adatátvitel</b><small>A feltöltés és letöltés a jogosultságoknak megfelelően működik.</small></span></label></div>
+      <div class="summary"><div class="summary-mark">✓</div><div><h3>A projekt célja</h3><p>A dokumentáció bemutatja egy Windows Server-alapú webszerver és FTP-szolgáltatás kialakításának fő lépéseit. A sikeres működést a saját laborban végrehajtott beállításokkal és tesztekkel kell igazolni.</p></div></div>
+    </section>
+  </main>
+  <footer><div class="wrap footer-inner"><a class="brand" href="#top"><span class="brand-mark">⌘</span><span>IT PROJEKT <i>/</i> DOKUMENTÁCIÓ</span></a><span>Windows Server · IIS · FTP <b>·</b> 2026</span><a href="#top">Vissza az elejére ↑</a></div></footer>
+  <script src="script.js"></script>
+</body>
+</html>
